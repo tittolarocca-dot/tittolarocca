@@ -87,11 +87,15 @@
 
           <div>
             <label class="block text-sm font-medium text-gray-300 mb-1">Standort</label>
-            <select v-model="form.city_id"
-              class="w-full bg-[#111] border border-white/10 text-gray-200 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-[#e35d8f]">
+            <select v-model="form.city_id" :disabled="!!form.location"
+              class="w-full bg-[#111] border border-white/10 text-gray-200 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-[#e35d8f] disabled:opacity-50">
               <option :value="null">Keine Angabe</option>
               <option v-for="c in cities" :key="c.id" :value="c.id">{{ c.name }} ({{ c.canton }})</option>
             </select>
+            <input v-model="form.location" type="text" maxlength="120"
+              placeholder="oder Stadt/Ortschaft selbst eintragen …"
+              class="mt-2 w-full bg-[#111] border border-white/10 text-gray-200 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-[#e35d8f] placeholder-gray-600" />
+            <p class="mt-1 text-[11px] text-gray-500">Nicht in der Liste? Trage deine Stadt hier frei ein – sie wird dann statt der Auswahl oben verwendet.</p>
           </div>
 
           <div>
@@ -209,6 +213,7 @@ const form = useForm({
   height_cm:   props.member.height_cm ?? '',
   weight_kg:   props.member.weight_kg ?? '',
   city_id:     props.member.city_id ?? null,
+  location:    props.member.location ?? '',
   languages:   Array.isArray(props.member.languages) ? [...props.member.languages] : [],
   smoking:     props.member.smoking === true ? '1' : props.member.smoking === false ? '0' : '',
   bio:         props.member.bio ?? '',

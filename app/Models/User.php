@@ -15,7 +15,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 
     protected $fillable = [
         'name', 'email', 'password', 'role', 'status', 'email_verified_at', 'locale', 'import_batch_id',
-        'gender', 'age', 'height_cm', 'weight_kg', 'city_id', 'languages',
+        'gender', 'age', 'height_cm', 'weight_kg', 'city_id', 'location', 'languages',
         'smoking', 'bio', 'preferences', 'deactivated_at',
         'avatar_path', 'avatar_status', 'avatar_rejection_reason', 'avatar_moderated_at',
         'last_active_at',

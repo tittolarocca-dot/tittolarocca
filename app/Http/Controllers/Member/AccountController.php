@@ -29,6 +29,7 @@ class AccountController extends Controller
                 'height_cm'   => $user->height_cm,
                 'weight_kg'   => $user->weight_kg,
                 'city_id'     => $user->city_id,
+                'location'    => $user->location,
                 'languages'   => $user->languages ?? [],
                 'smoking'     => $user->smoking,
                 'bio'         => $user->bio,
@@ -50,6 +51,7 @@ class AccountController extends Controller
             'height_cm'   => ['nullable', 'integer', 'min:120', 'max:230'],
             'weight_kg'   => ['nullable', 'integer', 'min:30', 'max:200'],
             'city_id'     => ['nullable', 'exists:cities,id'],
+            'location'    => ['nullable', 'string', 'max:120'],
             'languages'   => ['nullable', 'array', 'max:15'],
             'languages.*' => ['string', 'max:40'],
             'smoking'     => ['nullable', 'boolean'],
@@ -57,12 +59,17 @@ class AccountController extends Controller
             'preferences' => ['nullable', 'string', 'max:2500'],
         ]);
 
+        // Freitext-Standort hat Vorrang: ist er gesetzt, wird die Dropdown-Stadt
+        // geleert (nur EINE Quelle aktiv), sonst gilt die Auswahl.
+        $loc = trim((string) ($data['location'] ?? ''));
+
         $user->update([
             'gender'      => $data['gender'] ?? null,
             'age'         => $data['age'] ?? null,
             'height_cm'   => $data['height_cm'] ?? null,
             'weight_kg'   => $data['weight_kg'] ?? null,
-            'city_id'     => $data['city_id'] ?? null,
+            'city_id'     => $loc !== '' ? null : ($data['city_id'] ?? null),
+            'location'    => $loc !== '' ? $loc : null,
             'languages'   => ! empty($data['languages']) ? array_values($data['languages']) : null,
             'smoking'     => $data['smoking'] ?? null,
             'bio'         => $data['bio'] ?? null,
