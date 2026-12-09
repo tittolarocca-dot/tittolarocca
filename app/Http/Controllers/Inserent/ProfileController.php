@@ -25,6 +25,7 @@ class ProfileController extends Controller
                 'display_name'           => $profile->display_name,
                 'description'            => $profile->description,
                 'city_id'                => $profile->city_id,
+                'location'               => $profile->location,
                 'category_id'            => $profile->category_id,
                 'category_ids'           => $profile->categories->pluck('id')->all()
                                               ?: array_values(array_filter([$profile->category_id])),
@@ -76,7 +77,8 @@ class ProfileController extends Controller
             'slug'                   => $this->uniqueSlug($data['display_name']),
             'display_name'           => $data['display_name'],
             'description'            => $data['description'] ?? null,
-            'city_id'                => $data['city_id'],
+            'city_id'                => trim((string) ($data['location'] ?? '')) !== '' ? null : $data['city_id'],
+            'location'               => trim((string) ($data['location'] ?? '')) !== '' ? trim($data['location']) : null,
             'category_id'            => $data['category_ids'][0],
             'age'                    => $data['age'],
             'nationality'            => $data['nationality'] ?? null,
@@ -136,7 +138,8 @@ class ProfileController extends Controller
         $profile->update([
             'display_name'           => $data['display_name'],
             'description'            => $data['description'] ?? null,
-            'city_id'                => $data['city_id'],
+            'city_id'                => trim((string) ($data['location'] ?? '')) !== '' ? null : $data['city_id'],
+            'location'               => trim((string) ($data['location'] ?? '')) !== '' ? trim($data['location']) : null,
             'category_id'            => $data['category_ids'][0],
             'age'                    => $data['age'],
             'nationality'            => $data['nationality'] ?? null,
@@ -281,7 +284,8 @@ class ProfileController extends Controller
         return $request->validate([
             'display_name'           => ['required', 'string', 'min:2', 'max:60'],
             'description'            => ['nullable', 'string', 'max:2000'],
-            'city_id'                => ['required', 'exists:cities,id'],
+            'city_id'                => ['nullable', 'required_without:location', 'exists:cities,id'],
+            'location'               => ['nullable', 'required_without:city_id', 'string', 'max:120'],
             'category_ids'           => ['required', 'array', 'min:1', 'max:3'],
             'category_ids.*'         => ['exists:categories,id'],
             'age'                    => ['required', 'integer', 'min:18', 'max:99'],
@@ -311,7 +315,8 @@ class ProfileController extends Controller
         ], [
             'display_name.required'           => 'Bitte gib einen Namen an.',
             'display_name.min'                => 'Der Name muss mindestens 2 Zeichen lang sein.',
-            'city_id.required'                => 'Bitte wähle eine Stadt.',
+            'city_id.required_without'        => 'Bitte wähle eine Stadt oder trage den Ort selbst ein.',
+            'location.required_without'       => 'Bitte wähle eine Stadt oder trage den Ort selbst ein.',
             'category_ids.required'           => 'Bitte wähle mindestens eine Kategorie.',
             'category_ids.min'                => 'Bitte wähle mindestens eine Kategorie.',
             'category_ids.max'                => 'Du kannst maximal 3 Kategorien wählen.',

@@ -49,8 +49,8 @@
               <label class="block text-sm font-medium text-gray-700 mb-1">
                 {{ t('inserent.city') }} <span class="text-[#e35d8f]">*</span>
               </label>
-              <select v-model="form.city_id"
-                :class="['w-full px-3 py-2 border rounded-md text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#e35d8f] transition',
+              <select v-model="form.city_id" :disabled="!!form.location"
+                :class="['w-full px-3 py-2 border rounded-md text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#e35d8f] transition disabled:opacity-50 disabled:cursor-not-allowed',
                   form.errors.city_id ? 'border-red-500' : 'border-gray-300']">
                 <option value="">{{ t('inserent.city_select') }}</option>
                 <option v-for="city in cities" :key="city.id" :value="city.id">
@@ -58,6 +58,13 @@
                 </option>
               </select>
               <p v-if="form.errors.city_id" class="mt-1 text-xs text-red-600">{{ form.errors.city_id }}</p>
+
+              <input v-model="form.location" type="text" maxlength="120"
+                placeholder="oder Stadt/Ortschaft selbst eintragen …"
+                :class="['mt-2 w-full px-3 py-2 border rounded-md text-sm bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#e35d8f] transition',
+                  form.errors.location ? 'border-red-500' : 'border-gray-300']" />
+              <p class="mt-1 text-[11px] text-gray-500">Nicht in der Liste? Trage deinen Ort hier frei ein – er wird dann statt der Auswahl oben verwendet.</p>
+              <p v-if="form.errors.location" class="mt-1 text-xs text-red-600">{{ form.errors.location }}</p>
             </div>
 
             <!-- Kategorie (Mehrfachauswahl, max. 3) -->
@@ -423,6 +430,7 @@ const form = useForm({
   display_name:           props.profile?.display_name           ?? '',
   description:            props.profile?.description            ?? '',
   city_id:                props.profile?.city_id                ?? '',
+  location:               props.profile?.location               ?? '',
   category_ids:           props.profile?.category_ids           ?? [],
   age:                    props.profile?.age                    ?? '',
   nationality:            props.profile?.nationality            ?? '',

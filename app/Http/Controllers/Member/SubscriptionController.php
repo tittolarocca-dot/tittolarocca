@@ -29,7 +29,7 @@ class SubscriptionController extends Controller
                     'id'           => $s->profile->id,
                     'display_name' => $s->profile->display_name,
                     'slug'         => $s->profile->slug,
-                    'city'         => $s->profile->city?->name,
+                    'city'         => $s->profile->city?->name ?? $s->profile->location,
                 ],
             ]);
 

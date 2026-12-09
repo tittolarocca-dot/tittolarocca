@@ -27,9 +27,9 @@
 
           <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm mt-3" style="color:var(--bl-text-muted);">
             <span v-if="profile.age">{{ profile.age }} J.</span>
-            <span v-if="profile.city" class="inline-flex items-center gap-1">
+            <span v-if="profile.city || profile.location" class="inline-flex items-center gap-1">
               <svg class="w-4 h-4" style="color:var(--bl-pink);" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
-              {{ profile.city?.name }}
+              {{ profile.city?.name ?? profile.location }}
             </span>
             <span v-if="profile.category" class="font-bold" style="color:var(--bl-pink);">{{ profile.category?.name }}</span>
           </div>

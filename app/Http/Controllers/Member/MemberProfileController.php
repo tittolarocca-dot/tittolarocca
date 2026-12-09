@@ -40,7 +40,7 @@ class MemberProfileController extends Controller
                 'age'          => $user->age,
                 'height_cm'    => $user->height_cm,
                 'weight_kg'    => $user->weight_kg,
-                'city'         => $user->city?->name,
+                'city'         => $user->city?->name ?? $user->location,
                 'languages'    => $user->languages ?? [],
                 'smoking'      => $user->smoking,
                 'bio'          => $user->bio,

@@ -19,7 +19,7 @@
           <nav class="flex items-center gap-1.5 text-xs mb-4 flex-wrap" style="color:var(--bl-text-muted);">
             <Link :href="route('home')" class="hover:underline">{{ t('nav.home') }}</Link>
             <span style="opacity:.4">/</span>
-            <template v-if="profile.city"><Link :href="route('city', profile.city_slug)" class="hover:underline">{{ profile.city }}</Link><span style="opacity:.4">/</span></template>
+            <template v-if="profile.city"><Link v-if="profile.city_slug" :href="route('city', profile.city_slug)" class="hover:underline">{{ profile.city }}</Link><span v-else>{{ profile.city }}</span><span style="opacity:.4">/</span></template>
             <template v-if="profile.category"><Link :href="route('category', profile.category_slug)" class="hover:underline">{{ profile.category }}</Link><span style="opacity:.4">/</span></template>
             <span style="color:var(--bl-text);">{{ profile.display_name }}</span>
           </nav>
@@ -477,7 +477,8 @@
         <nav class="flex items-center gap-1.5 text-xs text-gray-500 mb-4 flex-wrap">
           <Link :href="route('home')" class="hover:text-[#e35d8f] transition">{{ t('nav.home') }}</Link>
           <span>/</span>
-          <Link v-if="profile.city" :href="route('city', profile.city_slug)" class="hover:text-[#e35d8f] transition">{{ profile.city }}</Link>
+          <Link v-if="profile.city && profile.city_slug" :href="route('city', profile.city_slug)" class="hover:text-[#e35d8f] transition">{{ profile.city }}</Link>
+          <span v-else-if="profile.city">{{ profile.city }}</span>
           <span v-if="profile.city">/</span>
           <Link v-if="profile.category" :href="route('category', profile.category_slug)" class="hover:text-[#e35d8f] transition">{{ profile.category }}</Link>
           <span v-if="profile.category">/</span>

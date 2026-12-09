@@ -117,7 +117,7 @@ class FeedController extends Controller
         return [
             'slug'         => $p->slug,
             'display_name' => $p->display_name,
-            'city'         => $p->city?->name,
+            'city'         => $p->city?->name ?? $p->location,
             'avatar'       => $img ? ($img->src['thumbnail'] ?? $img->url) : null,
             'verified'     => $p->identity_verification_status === 'approved' || $p->verification_status === 'approved',
         ];
@@ -147,7 +147,7 @@ class FeedController extends Controller
                 'author' => [
                     'name'         => $profile?->display_name,
                     'slug'         => $profile?->slug,
-                    'city'         => $profile?->city?->name,
+                    'city'         => $profile?->city?->name ?? $profile?->location,
                     'verified'     => $profile && ($profile->identity_verification_status === 'approved'
                                         || $profile->verification_status === 'approved'),
                     'avatar_url'   => $avatar ? ($avatar->src['thumbnail'] ?? $avatar->url) : null,

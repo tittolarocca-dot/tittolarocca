@@ -30,7 +30,7 @@ class ProfileVisitorController extends Controller
                 'profile'         => $visit->visitor->profile ? [
                     'slug'         => $visit->visitor->profile->slug,
                     'display_name' => $visit->visitor->profile->display_name,
-                    'city'         => $visit->visitor->profile->city?->name,
+                    'city'         => $visit->visitor->profile->city?->name ?? $visit->visitor->profile->location,
                     'age'          => $visit->visitor->profile->age,
                     'cover_url'    => data_get($visit->visitor->profile->publicMedia->first(), 'src.thumbnail')
                                         ?? $visit->visitor->profile->publicMedia->first()?->url,

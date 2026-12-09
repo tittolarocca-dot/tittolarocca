@@ -8,7 +8,7 @@ class Profile extends Model
 {
     protected $fillable = [
         'user_id', 'slug', 'display_name', 'description',
-        'city_id', 'category_id', 'age',
+        'city_id', 'location', 'category_id', 'age',
         'nationality', 'height_cm', 'eye_color', 'smoking', 'tattoo',
         'intimate_area', 'body_type',
         'gender', 'origin', 'weight_kg', 'cup_size', 'breast_type', 'has_video',

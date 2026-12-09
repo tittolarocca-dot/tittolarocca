@@ -234,7 +234,7 @@ class ProfileController extends Controller
                 'weight_kg'              => $profile->weight_kg,
                 'cup_size'               => $profile->cup_size,
                 'breast_type'            => $profile->breast_type,
-                'city'                   => $profile->city?->name,
+                'city'                   => $profile->city?->name ?? $profile->location,
                 'city_slug'              => $profile->city?->slug,
                 'category'               => $profile->category?->name,
                 'category_slug'          => $profile->category?->slug,

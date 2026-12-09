@@ -522,7 +522,7 @@
                 <!-- Meta -->
                 <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-400 mb-3">
                   <span v-if="profiles.data[0].age" class="text-white/70">{{ profiles.data[0].age }} J.</span>
-                  <span v-if="profiles.data[0].city">📍 {{ profiles.data[0].city?.name }}</span>
+                  <span v-if="profiles.data[0].city || profiles.data[0].location">📍 {{ profiles.data[0].city?.name ?? profiles.data[0].location }}</span>
                   <span v-if="profiles.data[0].category" class="text-[#e35d8f] font-medium">{{ profiles.data[0].category?.name }}</span>
                 </div>
 
@@ -591,7 +591,7 @@
 
                 <!-- Stadt + Kategorie -->
                 <div class="flex items-center gap-2 text-xs mb-2 flex-wrap">
-                  <span v-if="profile.city" class="text-gray-400">📍 {{ profile.city?.name }}</span>
+                  <span v-if="profile.city || profile.location" class="text-gray-400">📍 {{ profile.city?.name ?? profile.location }}</span>
                   <span v-if="profile.category" class="text-[#e35d8f] font-medium">{{ profile.category?.name }}</span>
                 </div>
 

@@ -44,7 +44,7 @@
 
         <!-- Stadt + Kategorie -->
         <div class="flex items-center gap-2 text-xs mb-2 flex-wrap">
-          <span v-if="profile.city" class="text-gray-400">📍 {{ profile.city?.name }}</span>
+          <span v-if="profile.city || profile.location" class="text-gray-400">📍 {{ profile.city?.name ?? profile.location }}</span>
           <span v-if="profile.category" class="text-[#e35d8f] font-medium">{{ profile.category?.name }}</span>
         </div>
 
