@@ -49,6 +49,11 @@ class UsersTable
                     ->date('d.m.Y')
                     ->sortable()
                     ->toggleable(),
+                TextColumn::make('last_login_at')
+                    ->label('Letzte Anmeldung')
+                    ->dateTime('d.m.Y, H:i', 'Europe/Zurich')
+                    ->placeholder('Noch nie angemeldet')
+                    ->sortable(),
                 TextColumn::make('created_at')
                     ->label('Registriert')
                     ->date('d.m.Y')

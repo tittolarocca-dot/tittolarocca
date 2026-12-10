@@ -32,6 +32,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
             'deactivated_at'    => 'datetime',
             'avatar_moderated_at' => 'datetime',
             'last_active_at'    => 'datetime',
+            'last_login_at'     => 'datetime',
             'languages'         => 'array',
             'smoking'           => 'boolean',
             'age'               => 'integer',

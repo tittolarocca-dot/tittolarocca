@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Users\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -59,6 +60,13 @@ class UserForm
 
                 DateTimePicker::make('blocked_at')
                     ->label('Gesperrt am'),
+
+                // Nur-Lese-Anzeige: Zeitpunkt der letzten erfolgreichen Anmeldung (Schweizer Zeit).
+                Placeholder::make('last_login_at_display')
+                    ->label('Letzte Anmeldung')
+                    ->content(fn ($record) => $record?->last_login_at
+                        ? $record->last_login_at->timezone('Europe/Zurich')->format('d.m.Y, H:i')
+                        : 'Noch nie angemeldet'),
 
                 // Abrechnungsfelder (optional, i. d. R. leer lassen)
                 TextInput::make('stripe_id'),

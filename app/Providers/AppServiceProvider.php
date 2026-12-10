@@ -2,11 +2,14 @@
 
 namespace App\Providers;
 
+use App\Listeners\UpdateLastLoginAt;
 use App\Models\User;
 use App\Observers\UserObserver;
 use App\Support\SeoData;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Notifications\Messages\MailMessage;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -33,6 +36,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         User::observe(UserObserver::class);
+
+        // Bei erfolgreicher Anmeldung users.last_login_at setzen (offizielles Laravel-Login-Event).
+        Event::listen(Login::class, UpdateLastLoginAt::class);
 
         // $seo im Root-Layout (app.blade.php) verfügbar machen.
         View::composer('app', fn ($view) => $view->with('seo', app(SeoData::class)));
