@@ -7,6 +7,7 @@ use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 
 class ProfileForm
@@ -48,10 +49,32 @@ class ProfileForm
                     ->selectablePlaceholder(false)
                     ->dehydrateStateUsing(fn ($state) => $state ?: 'unverified'),
                 DateTimePicker::make('listing_expires_at')->label('Läuft ab'),
+                // Stadt: entweder aus der Liste wählen ODER unten frei eintragen.
+                // Mindestens eines von beiden ist Pflicht (required_without-Logik).
                 Select::make('city_id')
                     ->label('Stadt')
                     ->relationship('city', 'name')
-                    ->required(),
+                    ->searchable()
+                    ->preload()
+                    ->live()
+                    ->required(fn (Get $get): bool => blank($get('location')))
+                    ->helperText('Stadt aus der Liste wählen – oder rechts „Stadt frei eingeben" nutzen, falls sie fehlt.')
+                    ->validationMessages([
+                        'required' => 'Bitte eine Stadt aus der Liste wählen oder rechts einen Ort frei eintragen.',
+                    ]),
+                // Freitext-Stadt: überschreibt die Auswahl oben. Wird in
+                // profiles.location gespeichert; city_id wird dann auf null gesetzt
+                // (siehe CreateProfile/EditProfile::mutateFormData... und
+                // ProfileForm::reconcileCity()).
+                TextInput::make('location')
+                    ->label('Stadt frei eingeben')
+                    ->maxLength(120)
+                    ->live(onBlur: true)
+                    ->required(fn (Get $get): bool => blank($get('city_id')))
+                    ->helperText('Nur ausfüllen, wenn die Stadt nicht in der Liste ist. Hat Vorrang vor der Auswahl links.')
+                    ->validationMessages([
+                        'required' => 'Bitte eine Stadt aus der Liste wählen oder hier einen Ort frei eintragen.',
+                    ]),
                 Select::make('category_id')
                     ->label('Haupt-Kategorie')
                     ->relationship('category', 'name')
@@ -98,5 +121,26 @@ class ProfileForm
                     ->columnSpanFull()
                     ->rows(2),
             ]);
+    }
+
+    /**
+     * Stimmt city_id und location aufeinander ab, bevor gespeichert wird:
+     * Ist eine Freitext-Stadt (location) gesetzt, gewinnt sie und city_id wird
+     * auf null gesetzt. Ist location leer, wird sie als null gespeichert, damit
+     * die gewählte Stadt aus der Liste greift. Wird von CreateProfile und
+     * EditProfile aufgerufen.
+     */
+    public static function reconcileCity(array $data): array
+    {
+        $loc = trim((string) ($data['location'] ?? ''));
+
+        if ($loc !== '') {
+            $data['location'] = $loc;
+            $data['city_id']  = null;
+        } else {
+            $data['location'] = null;
+        }
+
+        return $data;
     }
 }

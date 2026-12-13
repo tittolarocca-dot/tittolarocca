@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Profiles\Pages;
 
 use App\Filament\Resources\Profiles\ProfileResource;
+use App\Filament\Resources\Profiles\Schemas\ProfileForm;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 
@@ -15,5 +16,10 @@ class EditProfile extends EditRecord
         return [
             DeleteAction::make(),
         ];
+    }
+
+    protected function mutateFormDataBeforeSave(array $data): array
+    {
+        return ProfileForm::reconcileCity($data);
     }
 }

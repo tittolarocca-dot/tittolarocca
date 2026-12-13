@@ -33,7 +33,10 @@ class ProfilesTable
                     ->searchable(),
                 TextColumn::make('city.name')
                     ->label('Stadt')
-                    ->sortable(),
+                    ->sortable()
+                    // Freitext-Städte haben kein city_id – dann location anzeigen.
+                    ->getStateUsing(fn (Profile $record) => $record->city?->name ?? $record->location)
+                    ->placeholder('—'),
                 TextColumn::make('categories.name')
                     ->label('Kategorien')
                     ->badge()
