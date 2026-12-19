@@ -104,7 +104,16 @@ class HomeController extends Controller
             $q->whereHas('categories', fn ($c) => $c->whereIn('categories.slug', $categories));
         }
 
-        return $q->orderByDesc('pushed_at')->orderByDesc('created_at');
+        // Push = zeitlich begrenzte Top-Platzierung ("24h Top-Platzierung").
+        // Nur Pushes innerhalb des Zeitfensters (features.push_hours) heben ein
+        // Inserat nach oben; danach zählt wieder die normale Reihenfolge
+        // (neueste zuerst). So verdrängen alte, längst gepushte Inserate keine
+        // neu erstellten mehr.
+        $pushValidSince = now()->subHours((int) config('features.push_hours', 24))->toDateTimeString();
+
+        return $q
+            ->orderByRaw('CASE WHEN pushed_at >= ? THEN pushed_at ELSE NULL END DESC', [$pushValidSince])
+            ->orderByDesc('created_at');
     }
 
     /**

@@ -28,6 +28,11 @@ return [
     // Kosten eines Push in Credits (Launch-Modus).
     'push_credit_cost' => (int) env('PUSH_CREDIT_COST', 1),
 
+    // Dauer (Stunden), für die ein Push ein Inserat nach oben hebt
+    // ("24h Top-Platzierung"). Danach fällt das Inserat auf die normale
+    // Reihenfolge (neueste zuerst) zurück.
+    'push_hours' => (int) env('PUSH_HOURS', 24),
+
     // Einmaliger Bonus, wenn eine Inserentin ihre private Galerie im Launch freigibt.
     'private_gallery_bonus' => (int) env('PRIVATE_GALLERY_BONUS', 3),
 
