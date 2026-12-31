@@ -99,7 +99,7 @@
     ]
   },
   "resources/css/app.css": {
-    "file": "assets/app-CIrKrzDy.css",
+    "file": "assets/app-B1U0wt48.css",
     "name": "app",
     "names": [
       "app.css"
@@ -180,7 +180,7 @@
     ]
   },
   "resources/js/Pages/Feed/Index.vue": {
-    "file": "assets/Index-hWA6cJwQ.js",
+    "file": "assets/Index-8ulYWpkO.js",
     "name": "Index",
     "src": "resources/js/Pages/Feed/Index.vue",
     "isDynamicEntry": true,
@@ -629,7 +629,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-BjlCqdz7.js",
+    "file": "assets/app-dPvTRIbb.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,

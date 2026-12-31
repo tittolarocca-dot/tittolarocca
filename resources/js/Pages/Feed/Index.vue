@@ -2,11 +2,13 @@
   <AppLayout>
     <Head :title="t('feed.title')" />
 
-    <div class="max-w-5xl mx-auto px-4 py-5 sm:py-6">
-      <div class="flex gap-8 justify-center">
+    <div class="max-w-7xl mx-auto px-4 py-5 sm:py-6">
+      <div class="flex gap-8">
 
         <!-- ── Feed-Spalte ──────────────────────────────────────────────── -->
-        <div class="w-full max-w-xl lg:max-w-2xl min-w-0">
+        <!-- flex-1: füllt die volle Seitenbreite (wie Startseite) abzüglich
+             Sidebar – dadurch werden die Beiträge grösser/besser sichtbar. -->
+        <div class="flex-1 min-w-0">
           <header class="mb-5">
             <h1 class="text-2xl sm:text-3xl font-black" style="color:var(--bl-text);">{{ t('feed.title') }}</h1>
             <p class="text-sm mt-1" style="color:var(--bl-text-muted);">{{ t('feed.subtitle') }}</p>
